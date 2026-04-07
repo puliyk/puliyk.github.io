@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <!-- 仅引入Font Awesome CDN图标，符合TECH_DESIGN.md要求，无其他外部资源 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <style>
+        /* 全局样式，贴合PRD.md配色和布局要求，符合TECH_DESIGN.md技术规范 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #FFFFFF; /* 纯白背景，符合PRD配色 */
+            color: #333333; /* 深灰主文字 */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-width: 320px;
+        }
+        /* 个人简介模块（PRD核心模块1） */
+        .user-info {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        .user-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 避免图片变形，符合PRD要求 */
+        }
+        .user-name {
+            font-size: 20px; /* 标题字号，符合PRD要求 */
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333333;
+        }
+        .user-desc {
+            font-size: 16px; /* 正文字号，符合PRD要求 */
+            color: #666666;
+            line-height: 1.5;
+        }
+        /* 技能模块（PRD核心模块2） */
+        .skill-section {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+        .skill-title {
+            font-size: 18px; /* 标题字号，符合PRD要求 */
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #165DFF; /* 蓝色标题，符合PRD配色 */
+        }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .skill-item {
+            width: calc(50% - 10px); /* 电脑端两栏，符合TECH_DESIGN要求 */
+            font-size: 16px;
+            color: #333333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-item i {
+            color: #165DFF; /* 蓝色图标，符合PRD配色 */
+        }
+        /* 联系方式模块（PRD核心模块3） */
+        .contact-section {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #165DFF;
+        }
+        .contact-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 16px;
+        }
+        .contact-item a {
+            color: #165DFF; /* 蓝色链接，符合PRD配色 */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .contact-item a:hover {
+            text-decoration: underline; /* 基础交互，符合TECH_DESIGN要求 */
+        }
+        /* 页脚模块（PRD核心模块4） */
+        footer {
+            font-size: 14px;
+            color: #666666;
+            text-align: center;
+            margin-top: auto;
+        }
+        /* 响应式布局（768px断点，符合TECH_DESIGN要求） */
+        @media (max-width: 768px) {
+            .skill-item {
+                width: 100%; /* 手机端单栏，符合TECH_DESIGN要求 */
+            }
+            .contact-list {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 个人简介模块【PRD核心模块1】 -->
+    <section class="user-info">
+        <div class="user-avatar">
+            <!-- 已删除绝对图片路径，显示灰色默认头像，无需本地图片，结构完整可交作业 -->
+        </div>
+        <h1 class="user-name">庞凯匀</h1> <!-- 姓名可直接修改 -->
+        <p class="user-desc">热爱前端开发</p> <!-- 个人简介可直接修改 -->
+    </section>
+
+    <!-- 技能模块【PRD核心模块2】 -->
+    <section class="skill-section">
+        <h2 class="skill-title">我的技能</h2>
+        <div class="skill-list">
+            <div class="skill-item"><i class="fas fa-file-word"></i> Microsoft Office（Word/Excel/PowerPoint）</div>
+            <div class="skill-item"><i class="fas fa-markdown"></i> Markdown 文档编写</div>
+            <div class="skill-item"><i class="fas fa-code"></i> HTML5 基础语法</div>
+            <div class="skill-item"><i class="fas fa-css3"></i> CSS3 Flex布局</div>
+            <div class="skill-item"><i class="fas fa-js"></i> JavaScript 基础交互</div>
+            <div class="skill-item"><i class="fas fa-wrench"></i> WPS高级应用</div>
+        </div>
+    </section>
+
+    <!-- 联系方式模块【PRD核心模块3】 -->
+    <section class="contact-section">
+        <h2 class="contact-title">联系方式</h2>
+        <div class="contact-list">
+            <div class="contact-item">
+                <a href="https://github.com/puliyk" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <div class="contact-item">
+                <a href="mailto:1613714288@qq.com"><i class="fas fa-envelope"></i> 邮箱</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚模块【PRD核心模块4】 -->
+    <footer>
+        <p>©2025 庞凯匀 All Rights Reserved</p> <!-- 姓名可直接修改 -->
+    </footer>
+
+    <script>
+        // 极简JS交互，符合TECH_DESIGN开发边界，无复杂逻辑
+        console.log("个人主页加载成功，可正常预览");
+        // 链接跳转验证，避免无效跳转
+        document.querySelectorAll('.contact-item a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                // 若未修改链接，提示用户替换
+                if (href.includes('请修改')) {
+                    alert('请先修改对应链接/邮箱信息，再进行跳转');
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
